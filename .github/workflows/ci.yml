@@ -11,18 +11,17 @@ jobs:
       - name: Setup node
         uses: actions/setup-node@v3
         with:
-          node-version: 16
+          node-version: 22
       - name: Install packages
-        run: yarn install
+        run: npm ci
+      - name: Audit packages
+        run: npm audit --audit-level=moderate
       - name: Run tests
-        run: |
-          sudo apt-get install xvfb
-          xvfb-run --auto-servernum yarn test
+        run: npm test
       - name: Build for GitHub pages
-        run: |
-          yarn build
+        run: npm run build
       - name: Deploy to gh-pages branch
         uses: JamesIves/github-pages-deploy-action@v4.4.1
         with:
           branch: gh-pages
-          folder: build
+          folder: dist

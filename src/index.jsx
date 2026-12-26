@@ -7,7 +7,7 @@ import tileGame from './reducers/tile-game-reducer'
 import { initGame, shuffleTiles } from './reducers/actions';
 import { Provider } from 'react-redux';
 import { createStore, applyMiddleware, compose } from 'redux'
-import thunk from 'redux-thunk'
+import { thunk } from 'redux-thunk'
 import { GameId_4x4, NumImages } from './constants';
 import { fetchHighScoreList } from './reducers/thunks';
 

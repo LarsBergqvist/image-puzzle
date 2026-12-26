@@ -7,7 +7,7 @@ function TileView(props) {
     const top = -(Math.floor(i / props.size)) * props.tileWidth;
     const left = i < props.size ? -i * props.tileWidth : -(i % props.size) * props.tileWidth;
 
-    const imPath = `${window.location.href}/images/img${props.imageNumber}.jpg`;
+    const imPath = `${import.meta.env.BASE_URL}images/img${props.imageNumber}.jpg`;
     let style = {
         backgroundPosition: `left ${left}px top ${top}px`,
         backgroundImage: `url('${imPath}')`,

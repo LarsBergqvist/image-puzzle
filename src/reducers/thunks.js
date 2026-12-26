@@ -3,11 +3,14 @@ import {
     HIGHSCORE_LIST_SAVED
 } from './actions';
 
+const apiUrl = import.meta.env.REACT_APP_APIURL || '';
+const apiKey = import.meta.env.REACT_APP_APIKEY || '';
+
 export async function fetchHighScoreList(dispatch, getState) {
-    if (process.env.REACT_APP_APIURL.length === 0) {
+    if (apiUrl.length === 0) {
         return;
     }
-    let url = `${process.env.REACT_APP_APIURL}/highscore-lists/${getState().highScoreListId}`;
+    let url = `${apiUrl}/highscore-lists/${getState().highScoreListId}`;
     try {
         let result = await get(url);
         dispatch({
@@ -20,11 +23,11 @@ export async function fetchHighScoreList(dispatch, getState) {
 }
 
 export async function updateHighScoreList(dispatch, getState) {
-    if (process.env.REACT_APP_APIURL.length === 0) {
+    if (apiUrl.length === 0) {
         return;
     }
 
-    let url = `${process.env.REACT_APP_APIURL}/highscore-lists/${getState().highScoreListId}/game-results`;
+    let url = `${apiUrl}/highscore-lists/${getState().highScoreListId}/game-results`;
 
     var state = getState();
 
@@ -45,7 +48,7 @@ export async function updateHighScoreList(dispatch, getState) {
         return;
     }
 
-    let getUrl = `${process.env.REACT_APP_APIURL}/highscore-lists/${getState().highScoreListId}`;
+    let getUrl = `${apiUrl}/highscore-lists/${getState().highScoreListId}`;
     let result = await get(getUrl);
 
     dispatch({
@@ -57,7 +60,7 @@ async function get(url) {
     try {
         let response = await fetch(url, {
             headers: {
-                ApiKey: `${process.env.REACT_APP_APIKEY}`
+                ApiKey: apiKey
             }
         });
         if (!response.ok) {
@@ -75,7 +78,7 @@ async function post(url, body) {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
-                ApiKey: `${process.env.REACT_APP_APIKEY}`
+                ApiKey: apiKey
             },
             body: JSON.stringify(body),
         });
